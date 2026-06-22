@@ -1,9 +1,11 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from contextlib import asynccontextmanager
 
 from config import settings
 from routers import auth, ad_accounts, ads, content, metrics
+from routers import community_manager
 
 
 @asynccontextmanager
@@ -41,11 +43,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
 app.include_router(auth.router)
 app.include_router(ad_accounts.router)
 app.include_router(ads.router)
 app.include_router(content.router)
 app.include_router(metrics.router)
+app.include_router(community_manager.router)
 
 
 @app.get("/", tags=["Info"])
@@ -64,6 +69,7 @@ async def root():
             "pages": "/pages",
             "instagram": "/instagram",
             "metrics": "/metrics",
+            "community_manager": "/community-manager",
         },
     }
 
