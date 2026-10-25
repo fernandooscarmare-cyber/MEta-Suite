@@ -1,0 +1,20 @@
+{
+  "hook": "ESCRIBÍ ACÁ TU HOOK",
+  "idioma": "es",
+  "modeloWhisper": "small",
+  "versionWhisperCpp": "1.7.6",
+  "silencio": {
+    "minimoSegundos": 0.5,
+    "umbralDb": -35,
+    "respiroSegundos": 0.12
+  },
+  "subtitulos": {
+    "maxPalabras": 3,
+    "tamano": 92,
+    "distanciaAbajo": 380
+  },
+  "whoosh": {
+    "volumen": 0.35
+  },
+  "fps": 30
+}
